@@ -1,7 +1,10 @@
 import textwrap
 from pathlib import Path
 
-from src.utils import defang, is_defanged, load_config
+import json
+import logging
+
+from src.utils import defang, is_defanged, load_config, read_csv_iocs, read_json, setup_logging
 
 
 def test_load_config_returns_nested_dict(tmp_path: Path):
@@ -40,3 +43,24 @@ def test_is_defanged_detects_markers():
     assert is_defanged("evil[.]com") is True
     assert is_defanged("hxxp://x.y") is True
     assert is_defanged("http://x.y") is False
+
+
+def test_read_json_parses_threat_data(tmp_path: Path):
+    p = tmp_path / "t.json"
+    p.write_text(json.dumps({"campaign_name": "Op", "iocs": []}))
+    assert read_json(str(p))["campaign_name"] == "Op"
+
+
+def test_read_csv_iocs_returns_list_of_dicts(tmp_path: Path):
+    p = tmp_path / "f.csv"
+    p.write_text("indicator,confidence,tags\n1.2.3.4,high,malware;c2\nbad.ru,medium,phishing\n")
+    rows = read_csv_iocs(str(p))
+    assert rows == [
+        {"indicator": "1.2.3.4", "confidence": "high", "tags": ["malware", "c2"]},
+        {"indicator": "bad.ru", "confidence": "medium", "tags": ["phishing"]},
+    ]
+
+
+def test_setup_logging_sets_root_level():
+    setup_logging("DEBUG")
+    assert logging.getLogger().level == logging.DEBUG
