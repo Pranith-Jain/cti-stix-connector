@@ -3,5 +3,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-output/*.json
 .DS_Store
+config.local.yml

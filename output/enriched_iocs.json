@@ -1,0 +1,75 @@
+{
+  "iocs": [
+    {
+      "value": "192.168.1.100",
+      "type": "ipv4",
+      "context": "C2 server",
+      "confidence": 50,
+      "risk_score": 70,
+      "tags": []
+    },
+    {
+      "value": "malicious-domain.com",
+      "type": "domain",
+      "context": "Phishing",
+      "confidence": 50,
+      "risk_score": 80,
+      "tags": []
+    },
+    {
+      "value": "5d41402abc4b2a76b9719d911017c592",
+      "type": "hash",
+      "context": "Malware hash",
+      "confidence": 50,
+      "risk_score": 100,
+      "tags": []
+    },
+    {
+      "value": "http://evil.com/payload",
+      "type": "url",
+      "context": "Malware URL",
+      "confidence": 50,
+      "risk_score": 90,
+      "tags": []
+    },
+    {
+      "value": "attacker@evil.com",
+      "type": "email",
+      "context": "Phishing sender",
+      "confidence": 50,
+      "risk_score": 75,
+      "tags": []
+    },
+    {
+      "value": "203.0.113.45",
+      "type": "ipv4",
+      "context": "",
+      "confidence": 85,
+      "risk_score": 96,
+      "tags": [
+        "malware",
+        "c2"
+      ]
+    },
+    {
+      "value": "badsite.ru",
+      "type": "domain",
+      "context": "",
+      "confidence": 50,
+      "risk_score": 80,
+      "tags": [
+        "phishing"
+      ]
+    },
+    {
+      "value": "8f14e45fceea167a5a36dedd4bea2543",
+      "type": "hash",
+      "context": "",
+      "confidence": 85,
+      "risk_score": 100,
+      "tags": [
+        "trojan"
+      ]
+    }
+  ]
+}
