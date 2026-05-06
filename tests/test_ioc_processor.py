@@ -65,3 +65,32 @@ def test_enrich_handles_defanged_input(proc):
 def test_enrich_preserves_and_merges_tags(proc):
     out = proc.enrich_ioc({"value": "bad.ru", "tags": ["phishing"], "context": "Phishing"})
     assert "phishing" in out["tags"]
+
+
+def test_process_all_merges_and_enriches():
+    p = IOCProcessor({"processing": {"min_confidence": 0, "enable_enrichment": True}})
+    iocs = [
+        {"value": "192.168.1.100", "context": "C2 server"},
+        {"value": "5d41402abc4b2a76b9719d911017c592", "context": "Malware hash"},
+        {"value": "203.0.113.45", "confidence": "high", "tags": ["malware", "c2"]},
+    ]
+    out = p.process_all(iocs)
+    assert len(out) == 3
+    types = {o["type"] for o in out}
+    assert types == {"ipv4", "hash"}
+
+
+def test_process_all_filters_below_min_confidence():
+    p = IOCProcessor({"processing": {"min_confidence": 60, "enable_enrichment": True}})
+    iocs = [
+        {"value": "1.1.1.1", "confidence": "low"},      # confidence=20, dropped
+        {"value": "2.2.2.2", "confidence": "high"},     # confidence=85, kept
+    ]
+    out = p.process_all(iocs)
+    assert [o["value"] for o in out] == ["2.2.2.2"]
+
+
+def test_process_all_drops_unknown_types():
+    p = IOCProcessor({"processing": {"min_confidence": 0, "enable_enrichment": True}})
+    out = p.process_all([{"value": "garbage !!!"}, {"value": "1.1.1.1"}])
+    assert [o["value"] for o in out] == ["1.1.1.1"]

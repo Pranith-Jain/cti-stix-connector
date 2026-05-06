@@ -74,3 +74,14 @@ class IOCProcessor:
             "risk_score": risk_score,
             "tags": tags,
         }
+
+    def process_all(self, iocs: list[dict]) -> list[dict]:
+        enriched = []
+        for ioc in iocs:
+            item = self.enrich_ioc(ioc)
+            if item["type"] == "unknown":
+                continue
+            if item["confidence"] < self.min_confidence:
+                continue
+            enriched.append(item)
+        return enriched
