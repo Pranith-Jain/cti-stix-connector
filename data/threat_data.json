@@ -1,0 +1,21 @@
+{
+  "campaign_name": "Operation ShadowByte",
+  "date": "2024-01-15",
+  "description": "Financial sector targeted by APT group",
+  "intrusion_set": {
+    "name": "APT-ShadowByte",
+    "aliases": ["ShadowByte", "FinancialHunter"],
+    "motivation": "Financial gain"
+  },
+  "iocs": [
+    {"value": "192.168.1.100", "context": "C2 server"},
+    {"value": "malicious-domain.com", "context": "Phishing"},
+    {"value": "5d41402abc4b2a76b9719d911017c592", "context": "Malware hash"},
+    {"value": "hxxp://evil[.]com/payload", "context": "Malware URL"},
+    {"value": "attacker@evil.com", "context": "Phishing sender"}
+  ],
+  "ttps": [
+    {"technique": "T1566.001", "name": "Spear-phishing Attachment"},
+    {"technique": "T1071.001", "name": "Web Protocols"}
+  ]
+}

@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+venv
+.git
+.gitignore
+tests/
+docs/
+exercice.html
+output/*.json
+README.md

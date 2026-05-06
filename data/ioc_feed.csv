@@ -1,0 +1,4 @@
+indicator,confidence,tags
+203.0.113.45,high,malware;c2
+badsite.ru,medium,phishing
+8f14e45fceea167a5a36dedd4bea2543,high,trojan
