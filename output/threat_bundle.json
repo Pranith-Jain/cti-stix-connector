@@ -1,13 +1,13 @@
 {
   "type": "bundle",
-  "id": "bundle--205e68c0-5e40-488a-98ee-aaf8e73cfae1",
+  "id": "bundle--2f8933b4-8833-405b-91bf-e45384042a81",
   "objects": [
     {
       "type": "intrusion-set",
       "spec_version": "2.1",
-      "id": "intrusion-set--b271d67f-15cf-4307-8213-5560c51f9ed1",
-      "created": "2026-05-06T08:39:46.456544Z",
-      "modified": "2026-05-06T08:39:46.456544Z",
+      "id": "intrusion-set--4728522a-b5d7-4c31-b4a1-06c7951e10ad",
+      "created": "2026-05-06T08:52:01.767908Z",
+      "modified": "2026-05-06T08:52:01.767908Z",
       "name": "APT-ShadowByte",
       "aliases": [
         "ShadowByte",
@@ -18,9 +18,9 @@
     {
       "type": "campaign",
       "spec_version": "2.1",
-      "id": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83",
-      "created": "2026-05-06T08:39:46.456815Z",
-      "modified": "2026-05-06T08:39:46.456815Z",
+      "id": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc",
+      "created": "2026-05-06T08:52:01.768167Z",
+      "modified": "2026-05-06T08:52:01.768167Z",
       "name": "Operation ShadowByte",
       "description": "Financial sector targeted by APT group",
       "first_seen": "2024-01-15T00:00:00Z"
@@ -28,9 +28,9 @@
     {
       "type": "attack-pattern",
       "spec_version": "2.1",
-      "id": "attack-pattern--cdfdf089-a8a8-48c6-93eb-ca6c3b7c2b3a",
-      "created": "2026-05-06T08:39:46.456904Z",
-      "modified": "2026-05-06T08:39:46.456904Z",
+      "id": "attack-pattern--84e8e1df-32e5-40f4-a1c9-dd5fe183e66f",
+      "created": "2026-05-06T08:52:01.768251Z",
+      "modified": "2026-05-06T08:52:01.768251Z",
       "name": "Spear-phishing Attachment",
       "external_references": [
         {
@@ -42,9 +42,9 @@
     {
       "type": "attack-pattern",
       "spec_version": "2.1",
-      "id": "attack-pattern--869e905f-f1d5-4c8a-99ea-25434156fc79",
-      "created": "2026-05-06T08:39:46.456971Z",
-      "modified": "2026-05-06T08:39:46.456971Z",
+      "id": "attack-pattern--839469d9-cb36-4cfc-a1a0-9e67da3a1d30",
+      "created": "2026-05-06T08:52:01.768313Z",
+      "modified": "2026-05-06T08:52:01.768313Z",
       "name": "Web Protocols",
       "external_references": [
         {
@@ -56,9 +56,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--61a3fcb8-2fbf-4e62-af5f-0d250edb000a",
-      "created": "2026-05-06T08:39:46.457013Z",
-      "modified": "2026-05-06T08:39:46.457013Z",
+      "id": "indicator--4173bc20-0a96-43b0-a478-8c162a9204b2",
+      "created": "2026-05-06T08:52:01.768352Z",
+      "modified": "2026-05-06T08:52:01.768352Z",
       "name": "ipv4: 192.168.1.100",
       "indicator_types": [
         "malicious-activity"
@@ -66,7 +66,7 @@
       "pattern": "[ipv4-addr:value = '192.168.1.100']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.457013Z",
+      "valid_from": "2026-05-06T08:52:01.768352Z",
       "labels": [
         "malicious-activity"
       ],
@@ -75,9 +75,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--da125b3f-554d-4e50-8fa8-d9ae9241ad2e",
-      "created": "2026-05-06T08:39:46.458894Z",
-      "modified": "2026-05-06T08:39:46.458894Z",
+      "id": "indicator--e4725179-dfe1-4f32-811f-cd31d4f4720c",
+      "created": "2026-05-06T08:52:01.770473Z",
+      "modified": "2026-05-06T08:52:01.770473Z",
       "name": "domain: malicious-domain.com",
       "indicator_types": [
         "malicious-activity"
@@ -85,7 +85,7 @@
       "pattern": "[domain-name:value = 'malicious-domain.com']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.458894Z",
+      "valid_from": "2026-05-06T08:52:01.770473Z",
       "labels": [
         "malicious-activity"
       ],
@@ -94,9 +94,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--d65f5218-c2cf-4a3b-9c18-0c5d49c7bb83",
-      "created": "2026-05-06T08:39:46.459416Z",
-      "modified": "2026-05-06T08:39:46.459416Z",
+      "id": "indicator--69837f9c-bb34-46f5-b3bf-c9d4c5ec5e57",
+      "created": "2026-05-06T08:52:01.770989Z",
+      "modified": "2026-05-06T08:52:01.770989Z",
       "name": "hash: 5d41402abc4b2a76b9719d911017c592",
       "indicator_types": [
         "malicious-activity"
@@ -104,7 +104,7 @@
       "pattern": "[file:hashes.MD5 = '5d41402abc4b2a76b9719d911017c592']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.459416Z",
+      "valid_from": "2026-05-06T08:52:01.770989Z",
       "labels": [
         "malicious-activity"
       ],
@@ -113,9 +113,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--3c6039af-2cdf-4974-8016-fb60d0bcbf76",
-      "created": "2026-05-06T08:39:46.460327Z",
-      "modified": "2026-05-06T08:39:46.460327Z",
+      "id": "indicator--b9eef159-09f2-48ed-8eed-d121e6e427b3",
+      "created": "2026-05-06T08:52:01.77195Z",
+      "modified": "2026-05-06T08:52:01.77195Z",
       "name": "url: http://evil.com/payload",
       "indicator_types": [
         "malicious-activity"
@@ -123,7 +123,7 @@
       "pattern": "[url:value = 'http://evil.com/payload']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.460327Z",
+      "valid_from": "2026-05-06T08:52:01.77195Z",
       "labels": [
         "malicious-activity"
       ],
@@ -132,9 +132,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--6739eeb3-e10e-417d-a8db-f4d68b65f845",
-      "created": "2026-05-06T08:39:46.460676Z",
-      "modified": "2026-05-06T08:39:46.460676Z",
+      "id": "indicator--403cd87c-2ef1-4cbf-84ef-dd54a6d09ad3",
+      "created": "2026-05-06T08:52:01.772312Z",
+      "modified": "2026-05-06T08:52:01.772312Z",
       "name": "email: attacker@evil.com",
       "indicator_types": [
         "malicious-activity"
@@ -142,7 +142,7 @@
       "pattern": "[email-addr:value = 'attacker@evil.com']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.460676Z",
+      "valid_from": "2026-05-06T08:52:01.772312Z",
       "labels": [
         "malicious-activity"
       ],
@@ -151,9 +151,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--f67883bd-cf65-430e-b9c3-a851ef53d49d",
-      "created": "2026-05-06T08:39:46.460984Z",
-      "modified": "2026-05-06T08:39:46.460984Z",
+      "id": "indicator--d5ef4a2c-f474-4804-88ac-d99938113e46",
+      "created": "2026-05-06T08:52:01.772634Z",
+      "modified": "2026-05-06T08:52:01.772634Z",
       "name": "ipv4: 203.0.113.45",
       "indicator_types": [
         "malicious-activity"
@@ -161,7 +161,7 @@
       "pattern": "[ipv4-addr:value = '203.0.113.45']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.460984Z",
+      "valid_from": "2026-05-06T08:52:01.772634Z",
       "labels": [
         "malicious-activity"
       ],
@@ -170,9 +170,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--3054f1c5-4653-45c3-af50-967610485912",
-      "created": "2026-05-06T08:39:46.461221Z",
-      "modified": "2026-05-06T08:39:46.461221Z",
+      "id": "indicator--864d250c-7335-463f-93fa-fd804c0e6942",
+      "created": "2026-05-06T08:52:01.77287Z",
+      "modified": "2026-05-06T08:52:01.77287Z",
       "name": "domain: badsite.ru",
       "indicator_types": [
         "malicious-activity"
@@ -180,7 +180,7 @@
       "pattern": "[domain-name:value = 'badsite.ru']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.461221Z",
+      "valid_from": "2026-05-06T08:52:01.77287Z",
       "labels": [
         "malicious-activity"
       ],
@@ -189,9 +189,9 @@
     {
       "type": "indicator",
       "spec_version": "2.1",
-      "id": "indicator--2274577d-bfa1-40d7-bda7-c87eadffe42a",
-      "created": "2026-05-06T08:39:46.461453Z",
-      "modified": "2026-05-06T08:39:46.461453Z",
+      "id": "indicator--07c3fe6d-86b6-4938-b4b0-80064e3a7ab0",
+      "created": "2026-05-06T08:52:01.773111Z",
+      "modified": "2026-05-06T08:52:01.773111Z",
       "name": "hash: 8f14e45fceea167a5a36dedd4bea2543",
       "indicator_types": [
         "malicious-activity"
@@ -199,7 +199,7 @@
       "pattern": "[file:hashes.MD5 = '8f14e45fceea167a5a36dedd4bea2543']",
       "pattern_type": "stix",
       "pattern_version": "2.1",
-      "valid_from": "2026-05-06T08:39:46.461453Z",
+      "valid_from": "2026-05-06T08:52:01.773111Z",
       "labels": [
         "malicious-activity"
       ],
@@ -208,112 +208,112 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--782f9140-cb2f-442d-9f9d-54ca68f00ed8",
-      "created": "2026-05-06T08:39:46.461755Z",
-      "modified": "2026-05-06T08:39:46.461755Z",
+      "id": "relationship--efa9bbcc-be17-4c25-99a6-05d2062e75bb",
+      "created": "2026-05-06T08:52:01.773421Z",
+      "modified": "2026-05-06T08:52:01.773421Z",
       "relationship_type": "attributed-to",
-      "source_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83",
-      "target_ref": "intrusion-set--b271d67f-15cf-4307-8213-5560c51f9ed1"
+      "source_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc",
+      "target_ref": "intrusion-set--4728522a-b5d7-4c31-b4a1-06c7951e10ad"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--0f591a99-734c-41a5-8b65-de6843bb8f50",
-      "created": "2026-05-06T08:39:46.46182Z",
-      "modified": "2026-05-06T08:39:46.46182Z",
+      "id": "relationship--aaab4d55-440e-4953-924e-f11b2f950e6b",
+      "created": "2026-05-06T08:52:01.773482Z",
+      "modified": "2026-05-06T08:52:01.773482Z",
       "relationship_type": "uses",
-      "source_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83",
-      "target_ref": "attack-pattern--cdfdf089-a8a8-48c6-93eb-ca6c3b7c2b3a"
+      "source_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc",
+      "target_ref": "attack-pattern--84e8e1df-32e5-40f4-a1c9-dd5fe183e66f"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--80415718-4fab-4771-bdc5-d8999bce5092",
-      "created": "2026-05-06T08:39:46.461869Z",
-      "modified": "2026-05-06T08:39:46.461869Z",
+      "id": "relationship--474c9c3f-c971-4bbf-9ca6-5fe6b1bf70f3",
+      "created": "2026-05-06T08:52:01.773531Z",
+      "modified": "2026-05-06T08:52:01.773531Z",
       "relationship_type": "uses",
-      "source_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83",
-      "target_ref": "attack-pattern--869e905f-f1d5-4c8a-99ea-25434156fc79"
+      "source_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc",
+      "target_ref": "attack-pattern--839469d9-cb36-4cfc-a1a0-9e67da3a1d30"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--9b5d4577-ed21-4a25-9594-49806593d375",
-      "created": "2026-05-06T08:39:46.461924Z",
-      "modified": "2026-05-06T08:39:46.461924Z",
+      "id": "relationship--8e57dcb3-5ba5-4c89-9313-36566644fae7",
+      "created": "2026-05-06T08:52:01.773578Z",
+      "modified": "2026-05-06T08:52:01.773578Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--61a3fcb8-2fbf-4e62-af5f-0d250edb000a",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--4173bc20-0a96-43b0-a478-8c162a9204b2",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--c4e86fa4-a5aa-4761-aa9e-b87bfd81c169",
-      "created": "2026-05-06T08:39:46.461976Z",
-      "modified": "2026-05-06T08:39:46.461976Z",
+      "id": "relationship--1c1f5685-d7ff-45b9-b85f-7564e4cc3f0a",
+      "created": "2026-05-06T08:52:01.773627Z",
+      "modified": "2026-05-06T08:52:01.773627Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--da125b3f-554d-4e50-8fa8-d9ae9241ad2e",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--e4725179-dfe1-4f32-811f-cd31d4f4720c",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--1ab75c16-5b86-428f-b3a4-9d3a2b153477",
-      "created": "2026-05-06T08:39:46.462019Z",
-      "modified": "2026-05-06T08:39:46.462019Z",
+      "id": "relationship--77936524-4ad9-4d60-bdd3-faf92a66a054",
+      "created": "2026-05-06T08:52:01.773672Z",
+      "modified": "2026-05-06T08:52:01.773672Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--d65f5218-c2cf-4a3b-9c18-0c5d49c7bb83",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--69837f9c-bb34-46f5-b3bf-c9d4c5ec5e57",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--ba57b79d-977f-4079-953b-522bbaafe0b8",
-      "created": "2026-05-06T08:39:46.462057Z",
-      "modified": "2026-05-06T08:39:46.462057Z",
+      "id": "relationship--c0f818f4-af0b-4e70-bede-906f99aa2ff5",
+      "created": "2026-05-06T08:52:01.773717Z",
+      "modified": "2026-05-06T08:52:01.773717Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--3c6039af-2cdf-4974-8016-fb60d0bcbf76",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--b9eef159-09f2-48ed-8eed-d121e6e427b3",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--e95836ee-3650-4f9a-bac9-58f77d8594c9",
-      "created": "2026-05-06T08:39:46.462097Z",
-      "modified": "2026-05-06T08:39:46.462097Z",
+      "id": "relationship--afdd2c6f-f027-4b96-bb9e-940dd1cc2552",
+      "created": "2026-05-06T08:52:01.773823Z",
+      "modified": "2026-05-06T08:52:01.773823Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--6739eeb3-e10e-417d-a8db-f4d68b65f845",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--403cd87c-2ef1-4cbf-84ef-dd54a6d09ad3",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--e9536d05-db44-40a2-8e54-b9d668b6602c",
-      "created": "2026-05-06T08:39:46.462138Z",
-      "modified": "2026-05-06T08:39:46.462138Z",
+      "id": "relationship--1716ac43-ca32-45ed-b3e8-7b19d4aaa449",
+      "created": "2026-05-06T08:52:01.773863Z",
+      "modified": "2026-05-06T08:52:01.773863Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--f67883bd-cf65-430e-b9c3-a851ef53d49d",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--d5ef4a2c-f474-4804-88ac-d99938113e46",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--75b75c0a-de24-45ae-90a1-dfea23d8c5fb",
-      "created": "2026-05-06T08:39:46.462182Z",
-      "modified": "2026-05-06T08:39:46.462182Z",
+      "id": "relationship--90268b66-4882-46b9-bacd-0edc54394a44",
+      "created": "2026-05-06T08:52:01.773906Z",
+      "modified": "2026-05-06T08:52:01.773906Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--3054f1c5-4653-45c3-af50-967610485912",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--864d250c-7335-463f-93fa-fd804c0e6942",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     },
     {
       "type": "relationship",
       "spec_version": "2.1",
-      "id": "relationship--1bcb9bfb-328d-4c3b-90f8-5f02e9d00764",
-      "created": "2026-05-06T08:39:46.462229Z",
-      "modified": "2026-05-06T08:39:46.462229Z",
+      "id": "relationship--cd7105d3-ebd2-4c01-853e-352ebdc4dd4c",
+      "created": "2026-05-06T08:52:01.77395Z",
+      "modified": "2026-05-06T08:52:01.77395Z",
       "relationship_type": "indicates",
-      "source_ref": "indicator--2274577d-bfa1-40d7-bda7-c87eadffe42a",
-      "target_ref": "campaign--646a5db0-f4cf-45b8-b474-7ddf1caf7b83"
+      "source_ref": "indicator--07c3fe6d-86b6-4938-b4b0-80064e3a7ab0",
+      "target_ref": "campaign--0154ab89-9d53-4a4f-92fa-130838066dfc"
     }
   ]
 }

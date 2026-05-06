@@ -24,8 +24,8 @@ if [ ! -r "/data/ioc_feed.csv" ]; then
 fi
 
 echo "[INFO] Inputs validated. Running pipeline..."
-python -m src.main "$@"
-exit_code=$?
+exit_code=0
+python -m src.main "$@" || exit_code=$?
 
 if [ $exit_code -eq 0 ]; then
     echo "[SUCCESS] Processing completed successfully"
