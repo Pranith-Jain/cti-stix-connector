@@ -81,3 +81,43 @@ class STIXGenerator:
                 labels=labels,
             ))
         return indicators
+
+    def create_relationships(self, objects: dict) -> list[Relationship]:
+        rels: list[Relationship] = []
+        campaign = objects["campaign"]
+        intrusion_set = objects["intrusion_set"]
+        attack_patterns = objects["attack_patterns"]
+        indicators = objects["indicators"]
+
+        rels.append(Relationship(
+            relationship_type="attributed-to",
+            source_ref=campaign.id,
+            target_ref=intrusion_set.id,
+        ))
+        for ap in attack_patterns:
+            rels.append(Relationship(
+                relationship_type="uses",
+                source_ref=campaign.id,
+                target_ref=ap.id,
+            ))
+        for ind in indicators:
+            rels.append(Relationship(
+                relationship_type="indicates",
+                source_ref=ind.id,
+                target_ref=campaign.id,
+            ))
+        return rels
+
+    def generate_bundle(self, threat_data: dict, enriched_iocs: list[dict]) -> Bundle:
+        intrusion_set = self.create_intrusion_set(threat_data)
+        campaign = self.create_campaign(threat_data)
+        attack_patterns = self.create_attack_patterns(threat_data.get("ttps", []))
+        indicators = self.create_indicators(enriched_iocs)
+        relationships = self.create_relationships({
+            "campaign": campaign,
+            "intrusion_set": intrusion_set,
+            "attack_patterns": attack_patterns,
+            "indicators": indicators,
+        })
+        all_objects = [intrusion_set, campaign, *attack_patterns, *indicators, *relationships]
+        return Bundle(objects=all_objects, allow_custom=False)

@@ -1,4 +1,5 @@
 import pytest
+from stix2 import parse
 
 from src.stix_generator import STIXGenerator
 
@@ -75,3 +76,35 @@ def test_create_indicators_picks_hash_algorithm_by_length(gen):
     assert any("hashes.MD5" in p for p in patterns)
     assert any("hashes.'SHA-1'" in p for p in patterns)
     assert any("hashes.'SHA-256'" in p for p in patterns)
+
+
+def test_generate_bundle_contains_all_object_types(gen, threat_data):
+    enriched_iocs = [
+        {"value": "192.168.1.100", "type": "ipv4", "risk_score": 75, "confidence": 50, "tags": []},
+        {"value": "evil.com", "type": "domain", "risk_score": 80, "confidence": 50, "tags": []},
+    ]
+    bundle = gen.generate_bundle(threat_data, enriched_iocs)
+    types = {o.type for o in bundle.objects}
+    assert {"intrusion-set", "campaign", "attack-pattern", "indicator", "relationship"} <= types
+
+
+def test_bundle_has_expected_relationships(gen, threat_data):
+    enriched_iocs = [
+        {"value": "192.168.1.100", "type": "ipv4", "risk_score": 75, "confidence": 50, "tags": []},
+    ]
+    bundle = gen.generate_bundle(threat_data, enriched_iocs)
+    rels = [o for o in bundle.objects if o.type == "relationship"]
+    rel_types = {r.relationship_type for r in rels}
+    assert {"attributed-to", "uses", "indicates"} <= rel_types
+
+
+def test_bundle_round_trips_through_stix_parse(gen, threat_data, tmp_path):
+    enriched_iocs = [
+        {"value": "192.168.1.100", "type": "ipv4", "risk_score": 75, "confidence": 50, "tags": []},
+    ]
+    bundle = gen.generate_bundle(threat_data, enriched_iocs)
+    p = tmp_path / "b.json"
+    p.write_text(bundle.serialize())
+    parsed = parse(p.read_text())
+    assert parsed.type == "bundle"
+    assert len(parsed.objects) == len(bundle.objects)
