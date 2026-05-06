@@ -1,0 +1,11 @@
+input:
+  threat_data: "/data/threat_data.json"
+  ioc_feed: "/data/ioc_feed.csv"
+
+output:
+  enriched_iocs: "/output/enriched_iocs.json"
+  stix_bundle: "/output/threat_bundle.json"
+
+processing:
+  min_confidence: 50
+  enable_enrichment: true

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTI STIX Connector - Technical Exercise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #0070ad 0%, #00a3e0 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #0070ad;
+            border-bottom: 3px solid #0070ad;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #00a3e0;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-box {
+            background-color: #e7f3f8;
+            border-left: 4px solid #0070ad;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+        }
+
+        .code-inline {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #c7254e;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #0070ad;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .file-structure {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 2px;
+        }
+
+        .badge-mandatory {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .badge-optional {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .badge-time {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .criteria-card {
+            background-color: #f8f9fa;
+            border: 2px solid #0070ad;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .criteria-card h4 {
+            color: #0070ad;
+            margin-bottom: 10px;
+        }
+
+        .criteria-percentage {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00a3e0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #0070ad;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #005a8a;
+        }
+
+        .timeline {
+            border-left: 3px solid #0070ad;
+            margin-left: 20px;
+            padding-left: 20px;
+        }
+
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #0070ad;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li::before {
+            content: '✓ ';
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .code-block {
+                background-color: #f4f4f4;
+                color: #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CTI STIX Connector</h1>
+        <p>Technical Exercise - IOC Processing Pipeline</p>
+        <p style="font-size: 0.9em; margin-top: 10px;">Duration: 2 hours</p>
+    </header>
+
+    <div class="container">
+        <!-- Context Section -->
+        <div class="section">
+            <h2>📋 Context</h2>
+            <p>
+                You are a <strong>TVI technical analyst at Capgemini Group CERT</strong>. Your mission is to build a 
+                <strong>containerized Python application</strong> that processes threat intelligence data and generates 
+                STIX 2.1 bundles. This exercise simulates building a connector similar to those used with OpenCTI.
+            </p>
+            <div class="info-box">
+                <strong>🎯 Goal:</strong> Demonstrate your ability to develop, containerize, and document a CTI automation tool 
+                that processes IOCs and generates standardized threat intelligence outputs.
+            </div>
+        </div>
+
+        <!-- Provided Files Section -->
+        <div class="section">
+            <h2>📁 Provided Files</h2>
+            <p>You will receive three input files to process:</p>
+
+            <h3>File 1: threat_data.json</h3>
+            <div class="code-block">
+                <pre><code>{
+  "campaign_name": "Operation ShadowByte",
+  "date": "2024-01-15",
+  "description": "Financial sector targeted by APT group",
+  "intrusion_set": {
+    "name": "APT-ShadowByte",
+    "aliases": ["ShadowByte", "FinancialHunter"],
+    "motivation": "Financial gain"
+  },
+  "iocs": [
+    {"value": "192.168.1.100", "context": "C2 server"},
+    {"value": "malicious-domain.com", "context": "Phishing"},
+    {"value": "5d41402abc4b2a76b9719d911017c592", "context": "Malware hash"},
+    {"value": "hxxp://evil[.]com/payload", "context": "Malware URL"},
+    {"value": "attacker@evil.com", "context": "Phishing sender"}
+  ],
+  "ttps": [
+    {"technique": "T1566.001", "name": "Spear-phishing Attachment"},
+    {"technique": "T1071.001", "name": "Web Protocols"}
+  ]
+}</code></pre></div>
+
+            <h3>File 2: ioc_feed.csv</h3>
+            <div class="code-block"> <pre><code>indicator,confidence,tags
+203.0.113.45,high,malware;c2
+badsite.ru,medium,phishing
+8f14e45fceea167a5a36dedd4bea2543,high,trojan</code></pre></div>
+
+            <h3>File 3: config.yml</h3>
+            <div class="code-block"><pre><code>input:
+  threat_data: "/data/threat_data.json"
+  ioc_feed: "/data/ioc_feed.csv"
+
+output:
+  enriched_iocs: "/output/enriched_iocs.json"
+  stix_bundle: "/output/threat_bundle.json"
+
+processing:
+  min_confidence: 50
+  enable_enrichment: true</code></pre></div>
+        </div>
+
+        <!-- Exercise Requirements -->
+        <div class="section">
+            <h2>📝 Exercise Requirements</h2>
+
+            <h3>Part 1: Python Application <span class="badge badge-time">75 min</span></h3>
+            
+            <h4>Expected Project Structure</h4>
+            <div class="file-structure"><pre><code>cti-connector/
+├── src/
+│   ├── main.py                    # Entry point
+│   ├── ioc_processor.py           # IOC classification & enrichment
+│   ├── stix_generator.py          # STIX bundle generation
+│   └── utils.py                   # Helper functions
+├── data/                          # Input files
+├── output/                        # Output files
+├── Dockerfile
+├── entrypoint.sh
+├── requirements.txt
+├── config.yml
+└── README.md/<code></pre></div>
+
+            <h4>1.1 IOC Processing Module (ioc_processor.py)</h4>
+            <p><strong>Objective:</strong> Create a module that classifies and enriches IOCs</p>
+            
+            <div class="warning-box">
+                <strong>⚠️ Key Requirements:</strong>
+                <ul>
+                    <li>Detect IOC types: <code>ipv4</code>, <code>domain</code>, <code>url</code>, <code>hash</code>, <code>email</code></li>
+                    <li>Handle defanged indicators (e.g., <code>hxxp</code>, <code>[.]</code>)</li>
+                    <li>Calculate risk scores (0-100) based on type, confidence, and context</li>
+                    <li>Add relevant tags and metadata</li>
+                </ul>
+            </div>
+
+            <p><strong>Class structure to implement:</strong></p>
+            <div class="code-block"><pre><code>class IOCProcessor:
+    def __init__(self, config):
+        """Initialize with configuration"""
+        pass
+    
+    def classify_ioc(self, indicator: str) -> str:
+        """
+        Detect IOC type using regex patterns
+        Handle defanged indicators (hxxp, [.])
+        Return the detected type as string
+        """
+        pass
+    
+    def enrich_ioc(self, ioc_data: dict) -> dict:
+        """
+        Add metadata and calculate risk score
+        Risk score based on: type, confidence, context
+        Return enriched IOC with risk_score (0-100)
+        """
+        pass
+    
+    def process_all(self, iocs: list) -> list:
+        """
+        Process list of IOCs from multiple sources
+        Return list of enriched IOCs
+        """
+        pass<code></pre></div>
+
+            <p><strong>Expected output format:</strong></p>
+            <div class="code-block"><pre><code>{
+  "iocs": [
+    {
+      "value": "192.168.1.100",
+      "type": "ipv4",
+      "context": "C2 server",
+      "confidence": 85,
+      "risk_score": 75,
+      "tags": ["c2", "malware"]
+    }
+  ]
+}<code></pre></div>
+
+            <h4>1.2 STIX Generation Module (stix_generator.py)</h4>
+            <p><strong>Objective:</strong> Generate a valid STIX 2.1 bundle</p>
+
+            <div class="info-box">
+                <strong>📚 STIX Objects to Create:</strong>
+                <ul>
+                    <li><strong>Intrusion Set:</strong> The threat actor/APT group</li>
+                    <li><strong>Campaign:</strong> The operation (Operation ShadowByte)</li>
+                    <li><strong>Attack Patterns:</strong> MITRE ATT&CK techniques</li>
+                    <li><strong>Indicators:</strong> Observable IOCs with patterns</li>
+                    <li><strong>Relationships:</strong> Links between objects</li>
+                </ul>
+            </div>
+
+            <p><strong>Class structure to implement:</strong></p>
+            <div class="code-block"><pre><code>from stix2 import IntrusionSet, Campaign, AttackPattern, Indicator, Relationship, Bundle
+
+class STIXGenerator:
+    def __init__(self, config):
+        """Initialize STIX generator"""
+        pass
+    
+    def create_intrusion_set(self, data: dict) -> IntrusionSet:
+        """Create Intrusion Set from threat data"""
+        pass
+    
+    def create_campaign(self, data: dict) -> Campaign:
+        """Create Campaign object"""
+        pass
+    
+    def create_attack_patterns(self, ttps: list) -> list:
+        """Create Attack Pattern objects from MITRE techniques"""
+        pass
+    
+    def create_indicators(self, iocs: list) -> list:
+        """
+        Create Indicator objects from IOCs
+        Generate proper STIX patterns:
+        - [ipv4-addr:value = '192.168.1.1']
+        - [domain-name:value = 'evil.com']
+        - [file:hashes.MD5 = 'abc123']
+        """
+        pass
+    
+    def create_relationships(self, objects: dict) -> list:
+        """
+        Create relationships:
+        - Campaign → attributed-to → Intrusion Set
+        - Campaign → uses → Attack Pattern
+        - Indicator → indicates → Campaign
+        """
+        pass
+    
+    def generate_bundle(self, threat_data: dict, enriched_iocs: list) -> Bundle:
+        """Generate complete STIX bundle"""
+        pass<code></pre></div>
+
+            <div class="warning-box">
+                <strong>🔍 STIX Pattern Examples:</strong>
+                <ul>
+                    <li><strong>IPv4:</strong> <code>[ipv4-addr:value = '192.168.1.100']</code></li>
+                    <li><strong>Domain:</strong> <code>[domain-name:value = 'evil.com']</code></li>
+                    <li><strong>MD5 Hash:</strong> <code>[file:hashes.MD5 = '5d41402abc4b2a76b9719d911017c592']</code></li>
+                    <li><strong>URL:</strong> <code>[url:value = 'http://evil.com/payload']</code></li>
+                    <li><strong>Email:</strong> <code>[email-addr:value = 'attacker@evil.com']</code></li>
+                </ul>
+            </div>
+
+            <h4>1.3 Main Orchestration Script (main.py)</h4>
+            <p><strong>Objective:</strong> Orchestrate the complete pipeline</p>
+
+            <p><strong>Must implement:</strong></p>
+            <ul>
+                <li>Load configuration from YAML file</li>
+                <li>Load and parse input files (JSON and CSV)</li>
+                <li>Process IOCs using <code>IOCProcessor</code></li>
+                <li>Generate STIX bundle using <code>STIXGenerator</code></li>
+                <li>Write outputs to JSON files</li>
+                <li>Handle errors gracefully with informative messages</li>
+                <li>Log key information (loading, processing counts, output stats)</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>💡 Optional Enhancement:</strong> Basic CLI support with argparse:
+                <div class="code-block" style="margin-top: 10px;">python src/main.py --config config.yml --log-level INFO</div>
+            </div>
+
+            <h3>Part 2: Containerization <span class="badge badge-time">40 min</span></h3>
+
+            <h4>2.1 Dockerfile <span class="badge badge-time">20 min</span></h4>
+            
+            <p><strong>Requirements:</strong></p>
+            <ul>
+                <li>Use <code>python:3.11-slim</code> as base image</li>
+                <li>Install dependencies from <code>requirements.txt</code></li>
+                <li>Copy application code to <code>/app</code></li>
+                <li>Create non-root user (<code>ctiuser</code> with UID 1000)</li>
+                <li>Set up volume mounts for <code>/data</code> and <code>/output</code></li>
+                <li>Use <code>entrypoint.sh</code> as ENTRYPOINT</li>
+                <li>Set proper file permissions</li>
+            </ul>
+
+            <p><strong>Basic Dockerfile structure:</strong></p>
+            <div class="code-block"><pre><code>FROM python:3.11-slim
+
+# Create non-root user
+RUN useradd -m -u 1000 ctiuser
+
+WORKDIR /app
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY src/ ./src/
+COPY entrypoint.sh .
+RUN chmod +x entrypoint.sh
+
+# Create directories with proper permissions
+RUN mkdir -p /data /output && \
+    chown -R ctiuser:ctiuser /data /output /app
+
+# Switch to non-root user
+USER ctiuser
+
+# Define volumes
+VOLUME ["/data", "/output"]
+
+# Set entrypoint
+ENTRYPOINT ["./entrypoint.sh"]
+CMD ["--config", "config.yml"]<code></pre></div>
+
+            <h4>2.2 Entrypoint Script (entrypoint.sh) <span class="badge badge-time">15 min</span></h4>
+            
+            <p><strong>Requirements:</strong></p>
+            <ul>
+                <li>Use bash with strict mode (<code>set -e</code>)</li>
+                <li>Validate that required directories exist (<code>/data</code>, <code>/output</code>)</li>
+                <li>Check that input files are present and readable</li>
+                <li>Execute the Python application with proper arguments</li>
+                <li>Handle errors with appropriate exit codes</li>
+                <li>Log execution steps (INFO, ERROR, SUCCESS messages)</li>
+            </ul>
+
+            <p><strong>Basic entrypoint.sh structure:</strong></p>
+            <div class="code-block"><pre><code>#!/bin/bash
+set -e
+
+echo "[INFO] Starting CTI STIX Processor..."
+
+# Validate directories exist
+if [ ! -d "/data" ]; then
+    echo "[ERROR] Data directory not found"
+    exit 1
+fi
+
+if [ ! -d "/output" ]; then
+    echo "[ERROR] Output directory not found"
+    exit 1
+fi
+
+# Check input files exist
+if [ ! -f "/data/threat_data.json" ]; then
+    echo "[ERROR] threat_data.json not found"
+    exit 1
+fi
+
+if [ ! -f "/data/ioc_feed.csv" ]; then
+    echo "[ERROR] ioc_feed.csv not found"
+    exit 1
+fi
+
+# Execute Python application
+echo "[INFO] Processing threat intelligence data..."
+python src/main.py "$@"
+
+exit_code=$?
+
+if [ $exit_code -eq 0 ]; then
+    echo "[SUCCESS] Processing completed successfully"
+else
+    echo "[ERROR] Processing failed with exit code $exit_code"
+fi
+
+exit $exit_code<code></pre></div>
+
+            <h4>2.3 Dependencies (requirements.txt) <span class="badge badge-time">5 min</span></h4>
+            
+            <p><strong>Minimum required libraries:</strong></p>
+            <div class="code-block">stix2==3.0.1
+pyyaml==6.0.1
+pandas==2.1.4
+python-dateutil==2.8.2</div>
+
+            <p>Add any other libraries you use in your implementation.</p>
+
+            <h3>Part 3: Documentation <span class="badge badge-time">5 min</span></h3>
+
+            <h4>README.md Content</h4>
+            
+            <p><strong>Must include:</strong></p>
+            
+            <ol>
+                <li><strong>Installation Instructions</strong>
+                    <ul>
+                        <li>How to build the Docker image</li>
+                        <li>How to run locally (optional)</li>
+                    </ul>
+                </li>
+                <li><strong>Usage Examples</strong>
+                    <div class="code-block" style="margin-top: 10px;"><pre><code># Build the image
+docker build -t cti-connector:1.0 .
+
+# Run the container
+docker run --rm \
+  -v $(pwd)/data:/data:ro \
+  -v $(pwd)/output:/output \
+  cti-connector:1.0<code></pre></div>
+                </li>
+                <li><strong>Configuration</strong>
+                    <ul>
+                        <li>Brief explanation of <code>config.yml</code> parameters</li>
+                    </ul>
+                </li>
+                <li><strong>Technical Decisions</strong>
+                    <ul>
+                        <li>How you classify IOCs (regex patterns, approach)</li>
+                        <li>Your risk scoring logic and factors</li>
+                        <li>Why you structured the code this way</li>
+                    </ul>
+                </li>
+                <li><strong>Limitations & Improvements</strong>
+                    <ul>
+                        <li>What would you improve with more time</li>
+                        <li>Current constraints and known issues</li>
+                    </ul>
+                </li>
+                <li><strong>OpenCTI Connector Concept</strong> (brief explanation)
+                    <ul>
+                        <li>How would you transform this into an OpenCTI connector</li>
+                        <li>What components would need to be added</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="section">
+            <h2>📦 Deliverables</h2>
+            
+            <h3>Mandatory Files <span class="badge badge-mandatory">REQUIRED</span></h3>
+            <ul class="checklist">
+                <li><code>src/main.py</code> - Main orchestration script</li>
+                <li><code>src/ioc_processor.py</code> - IOC processing logic</li>
+                <li><code>src/stix_generator.py</code> - STIX generation module</li>
+                <li><code>Dockerfile</code> - Container definition</li>
+                <li><code>entrypoint.sh</code> - Container entrypoint script</li>
+                <li><code>requirements.txt</code> - Python dependencies</li>
+                <li><code>README.md</code> - Documentation</li>
+                <li>Sample outputs in <code>output/</code> directory (enriched_iocs.json, threat_bundle.json)</li>
+            </ul>
+
+            <h3>Optional Files <span class="badge badge-optional">APPRECIATED</span></h3>
+            <ul>
+                <li><code>src/utils.py</code> - Helper functions for reusable code</li>
+                <li><code>.dockerignore</code> - Docker build exclusions</li>
+                <li>Basic tests (even simple unit tests)</li>
+                <li><code>.gitignore</code> - Git exclusions</li>
+            </ul>
+        </div>
+
+        <!-- Testing Your Work -->
+        <div class="section">
+            <h2>✅ Testing Your Work</h2>
+            
+            <p><strong>Ensure the following checks pass:</strong></p>
+
+            <div class="success-box">
+                <h4>1. Docker image builds without errors:</h4>
+                <div class="code-block">docker build -t cti-connector:1.0 .</div>
+            </div>
+
+            <div class="success-box">
+                <h4>2. Container runs successfully:</h4>
+                <div class="code-block">docker run --rm \
+  -v $(pwd)/data:/data:ro \
+  -v $(pwd)/output:/output \
+  cti-connector:1.0</div>
+            </div>
+
+            <div class="success-box">
+                <h4>3. Output files are generated:</h4>
+                <ul>
+                    <li><code>output/enriched_iocs.json</code> exists and contains enriched IOCs</li>
+                    <li><code>output/threat_bundle.json</code> exists and contains valid STIX 2.1 bundle</li>
+                </ul>
+            </div>
+
+            <div class="success-box">
+                <h4>4. STIX bundle validation (optional but recommended):</h4>
+                <div class="code-block"><pre><code>import json
+from stix2 import parse
+
+with open('output/threat_bundle.json') as f:
+    bundle = parse(f.read())
+print(f"Valid STIX bundle with {len(bundle.objects)} objects")<code><pre></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="section" style="text-align: center; margin-top: 50px; padding: 30px; background-color: #f8f9fa; border-radius: 8px;">
+            <h3 style="color: #0070ad; margin-bottom: 15px;">Good Luck! 🚀</h3>
+        </div>
+    </div>
+</body>
+</html>
