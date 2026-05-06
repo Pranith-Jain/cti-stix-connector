@@ -34,3 +34,34 @@ def test_classify_handles_defanged_domain(proc):
 
 def test_classify_unknown_returns_unknown(proc):
     assert proc.classify_ioc("not an indicator !!") == "unknown"
+
+
+def test_enrich_assigns_type_and_default_confidence(proc):
+    out = proc.enrich_ioc({"value": "192.168.1.100", "context": "C2 server"})
+    assert out["type"] == "ipv4"
+    assert out["confidence"] == 50  # default mid
+    assert "risk_score" in out
+    assert 0 <= out["risk_score"] <= 100
+
+
+def test_enrich_normalizes_string_confidence(proc):
+    out = proc.enrich_ioc({"value": "203.0.113.45", "confidence": "high", "tags": ["malware", "c2"]})
+    assert out["confidence"] == 85
+    assert out["type"] == "ipv4"
+
+
+def test_risk_score_higher_for_high_confidence_c2(proc):
+    low = proc.enrich_ioc({"value": "1.1.1.1", "confidence": "low", "context": ""})
+    high = proc.enrich_ioc({"value": "2.2.2.2", "confidence": "high", "context": "c2"})
+    assert high["risk_score"] > low["risk_score"]
+
+
+def test_enrich_handles_defanged_input(proc):
+    out = proc.enrich_ioc({"value": "hxxp://evil[.]com/payload", "context": "Malware URL"})
+    assert out["type"] == "url"
+    assert out["value"] == "http://evil.com/payload"
+
+
+def test_enrich_preserves_and_merges_tags(proc):
+    out = proc.enrich_ioc({"value": "bad.ru", "tags": ["phishing"], "context": "Phishing"})
+    assert "phishing" in out["tags"]
