@@ -4,6 +4,46 @@ A containerized Python CLI that ingests threat intel from a JSON campaign file
 and a CSV IOC feed, classifies and enriches the IOCs, and emits a valid
 STIX 2.1 bundle.
 
+## Quick start
+
+```bash
+# Build and run the container (single line — paste safe)
+docker build -t cti-connector:1.0 . && docker run --rm -v "$(pwd)/data":/data:ro -v "$(pwd)/output":/output cti-connector:1.0
+
+# Validate the STIX bundle (snippet from the spec's "Testing Your Work")
+python -c "import json; from stix2 import parse; b=parse(open('output/threat_bundle.json').read()); print(f'Valid STIX bundle with {len(b.objects)} objects')"
+```
+
+Expected: `[SUCCESS] Processing completed successfully` and
+`Valid STIX bundle with 23 objects`.
+
+## Project structure
+
+```
+homework/
+├── src/
+│   ├── main.py                    # CLI orchestrator
+│   ├── ioc_processor.py           # IOCProcessor: classify + enrich + filter
+│   ├── stix_generator.py          # STIXGenerator: build STIX 2.1 Bundle
+│   └── utils.py                   # config / JSON / CSV / defang / logging
+├── tests/                         # 38 unit tests (pytest)
+├── data/                          # input volume (mounted ro at /data)
+│   ├── threat_data.json
+│   └── ioc_feed.csv
+├── output/                        # output volume (mounted rw at /output)
+│   ├── enriched_iocs.json         # sample (from a real run)
+│   └── threat_bundle.json         # sample (valid STIX 2.1, 23 objects)
+├── Dockerfile                     # python:3.11-slim, non-root ctiuser UID 1000
+├── entrypoint.sh                  # bash strict-mode + input validation
+├── requirements.txt               # runtime deps (pinned)
+├── requirements-dev.txt           # adds pytest
+├── config.yml                     # container paths (/data, /output)
+├── config.local.yml               # local paths (for non-Docker runs)
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
+
 ## Installation
 
 ### Build the Docker image
@@ -25,8 +65,17 @@ python -m src.main --config config.local.yml --log-level INFO
 ```bash
 # Build
 docker build -t cti-connector:1.0 .
+```
 
-# Run (mount inputs read-only and outputs read-write)
+Single-line run (recommended — avoids backslash issues on copy-paste):
+
+```bash
+docker run --rm -v "$(pwd)/data":/data:ro -v "$(pwd)/output":/output cti-connector:1.0
+```
+
+Multi-line equivalent (each `\` must be the very last character on its line — no trailing space):
+
+```bash
 docker run --rm \
   -v "$(pwd)/data":/data:ro \
   -v "$(pwd)/output":/output \
@@ -39,12 +88,28 @@ Outputs:
 - `output/threat_bundle.json` — STIX 2.1 Bundle (intrusion-set, campaign,
   attack-patterns, indicators, relationships).
 
+### Validate the STIX bundle (from the spec)
+
+```python
+import json
+from stix2 import parse
+
+with open('output/threat_bundle.json') as f:
+    bundle = parse(f.read())
+print(f"Valid STIX bundle with {len(bundle.objects)} objects")
+```
+
+Expected output: `Valid STIX bundle with 23 objects`.
+
 ### Tests
 
 ```bash
 pip install -r requirements-dev.txt
 pytest -v
 ```
+
+38 tests covering classification (incl. defanged inputs), enrichment, risk
+scoring, STIX object shape, and an end-to-end smoke test of `main.run()`.
 
 ## Configuration (`config.yml`)
 
