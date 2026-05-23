@@ -2,6 +2,21 @@ input:
   threat_data: "/data/threat_data.json"
   ioc_feed: "/data/ioc_feed.csv"
 
+# Remote sources merged with the file-based inputs above.
+sources:
+  mti:
+    # Set to true and provide MTI_API_KEY in the container env to pull from
+    # mythreatintel.com. When disabled or the key is missing, the pipeline
+    # runs file-only without aborting.
+    enabled: false
+    base_url: "https://mythreatintel.com/api/v1"
+    views: ["leaks", "cve", "groups"]
+    per_source_limit: 200
+    timeout_s: 15
+    # "skip" — log and continue if one MTI view 5xxs / times out.
+    # "raise" — fail the run.
+    on_error: "skip"
+
 output:
   enriched_iocs: "/output/enriched_iocs.json"
   stix_bundle: "/output/threat_bundle.json"

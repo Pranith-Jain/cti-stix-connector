@@ -1,8 +1,8 @@
 # CTI STIX Connector
 
-A containerized Python CLI that ingests threat intel from a JSON campaign file
-and a CSV IOC feed, classifies and enriches the IOCs, and emits a valid
-STIX 2.1 bundle.
+A containerized Python CLI that ingests threat intel from a JSON campaign file,
+a CSV IOC feed, and (optionally) the [MyThreatIntel](https://mythreatintel.com)
+API, classifies and enriches the IOCs, and emits a valid STIX 2.1 bundle.
 
 ## Quick start
 
@@ -25,7 +25,9 @@ homework/
 │   ├── main.py                    # CLI orchestrator
 │   ├── ioc_processor.py           # IOCProcessor: classify + enrich + filter
 │   ├── stix_generator.py          # STIXGenerator: build STIX 2.1 Bundle
-│   └── utils.py                   # config / JSON / CSV / defang / logging
+│   ├── utils.py                   # config / JSON / CSV / defang / logging
+│   └── sources/
+│       └── mti.py                 # Optional MyThreatIntel API source
 ├── tests/                         # 38 unit tests (pytest)
 ├── data/                          # input volume (mounted ro at /data)
 │   ├── threat_data.json
@@ -59,6 +61,41 @@ python3.11 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 python -m src.main --config config.local.yml --log-level INFO
 ```
+
+## MyThreatIntel source (optional)
+
+When you want the connector to pull live intel from
+[mythreatintel.com](https://mythreatintel.com) in addition to the file
+inputs, enable the `sources.mti` block in `config.yml`:
+
+```yaml
+sources:
+  mti:
+    enabled: true
+    views: ["leaks", "cve", "groups"]   # subset is fine
+    per_source_limit: 200
+    timeout_s: 15
+    on_error: skip                       # "skip" or "raise"
+```
+
+…and pass an API key into the container:
+
+```bash
+docker run --rm \
+  -e MTI_API_KEY="$MTI_API_KEY" \
+  -v "$(pwd)/data":/data:ro \
+  -v "$(pwd)/output":/output \
+  cti-connector:1.0
+```
+
+Behaviour:
+
+- `enabled: false` (default) — the MTI step is skipped entirely; pipeline runs file-only.
+- `enabled: true` + no `MTI_API_KEY` — logs a warning, skips MTI, runs file-only.
+- `enabled: true` + valid key — fetches each enabled view, normalizes each row into the connector's IoC shape, and appends to the merged input. Failed views log + continue when `on_error: skip`; raise when `on_error: raise`.
+- All three views (`leaks`, `cve`, `groups`) are flattened into the same `{value, type, confidence, tags, context}` shape the rest of the pipeline already consumes. The `IOCProcessor` filter drops rows that can't be classified.
+
+The fetcher lives at `src/sources/mti.py`. Add new MTI views by adding a normalizer entry to `_NORMALIZERS`.
 
 ## Usage
 

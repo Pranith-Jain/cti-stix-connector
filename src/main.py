@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from src.ioc_processor import IOCProcessor
+from src.sources.mti import SUPPORTED_SOURCES as MTI_SUPPORTED, fetch_mti
 from src.stix_generator import STIXGenerator
 from src.utils import load_config, read_csv_iocs, read_json, setup_logging
 
@@ -12,7 +13,9 @@ from src.utils import load_config, read_csv_iocs, read_json, setup_logging
 log = logging.getLogger("cti")
 
 
-def _merge_sources(threat_data: dict, csv_rows: list[dict]) -> list[dict]:
+def _merge_sources(
+    threat_data: dict, csv_rows: list[dict], mti_rows: list[dict] | None = None
+) -> list[dict]:
     iocs = list(threat_data.get("iocs", []))
     for row in csv_rows:
         iocs.append({
@@ -21,6 +24,8 @@ def _merge_sources(threat_data: dict, csv_rows: list[dict]) -> list[dict]:
             "tags": row.get("tags", []),
             "context": "",
         })
+    if mti_rows:
+        iocs.extend(mti_rows)
     return iocs
 
 
@@ -41,7 +46,21 @@ def run(argv: list[str] | None = None) -> int:
         log.info("Loaded %d IOCs from threat_data + %d from CSV",
                  len(threat_data.get("iocs", [])), len(csv_rows))
 
-        merged = _merge_sources(threat_data, csv_rows)
+        # Optional remote MTI source — driven by config.sources.mti.
+        mti_cfg = (config.get("sources") or {}).get("mti") or {}
+        mti_rows: list[dict] = []
+        if mti_cfg.get("enabled"):
+            mti_sources = mti_cfg.get("views") or list(MTI_SUPPORTED)
+            mti_rows = fetch_mti(
+                sources=mti_sources,
+                base_url=mti_cfg.get("base_url", "https://mythreatintel.com/api/v1"),
+                per_source_limit=int(mti_cfg.get("per_source_limit", 200)),
+                timeout=float(mti_cfg.get("timeout_s", 15)),
+                on_source_error=mti_cfg.get("on_error", "skip"),
+            )
+            log.info("Loaded %d normalized rows from MTI", len(mti_rows))
+
+        merged = _merge_sources(threat_data, csv_rows, mti_rows)
 
         proc = IOCProcessor(config)
         enriched = proc.process_all(merged)
